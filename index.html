@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoQuiz - Tebak Negara Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-container" id="quiz">
+        <div id="start-screen" class="screen active">
+            <i class="fa-solid fa-earth-asia main-icon"></i>
+            <h1>GeoQuiz Pro</h1>
+            <p>Uji wawasan geopolitik dan geografi Anda. Apakah Anda siap menaklukkan dunia?</p>
+            <button id="start-btn" class="btn"><i class="fa-solid fa-play"></i> Mulai Game</button>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-box">
+                    <span>Pertanyaan</span>
+                    <span id="question-number">1/5</span>
+                </div>
+                <div class="score-box">
+                    <span>Skor</span>
+                    <span id="live-score">0</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-area">
+                <h2>Negara manakah yang memiliki bendera ini?</h2>
+                <div class="flag-container">
+                    <img id="flag-image" src="" alt="Bendera Negara">
+                </div>
+                <p id="clue-text" class="clue-text"><i class="fa-solid fa-lightbulb"></i> Petunjuk: </p>
+            </div>
+
+            <div class="options-container" id="options-container">
+                </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn next-btn hide">Lanjut <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <i class="fa-solid fa-trophy trophy-icon"></i>
+            <h2>Permainan Selesai!</h2>
+            <div class="final-score-box">
+                <p>Skor Akhir Anda</p>
+                <h1 id="final-score">0</h1>
+            </div>
+            <p id="result-message">Hebat! Mari kita lihat seberapa jauh pengetahuan Anda.</p>
+            <button id="restart-btn" class="btn"><i class="fa-solid fa-rotate-right"></i> Main Lagi</button>
+        </div>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>

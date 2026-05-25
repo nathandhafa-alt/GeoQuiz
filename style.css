@@ -1,0 +1,249 @@
+ 
+  
+        /* ==========================================================================
+           CSS STYLE (DESAIN & ANIMASI)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 20px;
+        }
+
+        /* Container Utama dengan Efek Glassmorphism */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        /* Kontrol Tampilan Halaman */
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        /* Ikon & Tipografi */
+        .main-icon {
+            font-size: 5rem;
+            color: #00d2ff;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .trophy-icon {
+            font-size: 5rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: #ccc;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Tombol Utama */
+        .btn {
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 198, 255, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Header Status Kuis */
+        .quiz-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .progress-box, .score-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            transition: width 0.4s ease;
+        }
+
+        /* Area Pertanyaan & Bendera */
+        .question-area h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .flag-container {
+            width: 100%;
+            height: 160px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .flag-container img {
+            max-height: 130px;
+            max-width: 90%;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .clue-text {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Pilihan Jawaban */
+        .options-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 14px 20px;
+            border-radius: 12px;
+            color: white;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not([disabled]) {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #00c6ff;
+            padding-left: 25px;
+        }
+
+        /* Warna Status Jawaban */
+        .option-btn.correct {
+            background: linear-gradient(45deg, #11998e, #38ef7d) !important;
+            border-color: #38ef7d;
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: linear-gradient(45deg, #cb2d3e, #ef473a) !important;
+            border-color: #ef473a;
+            color: white;
+        }
+
+        .option-btn[disabled] {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        .quiz-footer {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            height: 45px;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .final-score-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 40px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        #final-score {
+            font-size: 3.5rem;
+            color: #00d2ff;
+        }
+
+        /* Keyframes Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
